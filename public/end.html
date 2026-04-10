@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résultats - Trivia EPSI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏆 Classement Final</h1>
+    
+    <div class="card final-ranking">
+      <div id="finalRanking"></div>
+    </div>
+    
+    <button onclick="location.href='index.html'" class="big-btn">
+      🔄 Nouvelle Partie
+    </button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const ranking = JSON.parse(decodeURIComponent(params.get('ranking') || '[]'));
+    
+    document.getElementById('finalRanking').innerHTML = ranking.map((player, i) => 
+      `<div class="rank-item ${i === 0 ? 'winner' : ''}">
+        ${i+1}️⃣ ${player[0]}: <strong>${player[1].score} pts</strong>
+      </div>`
+    ).join('');
+  </script>
+</body>
+</html>

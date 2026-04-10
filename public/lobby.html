@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby - Trivia EPSI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Salle d'attente</h1>
+    
+    <div class="code-display">
+      📋 <strong>Code :</strong> <span id="sessionCode">----</span>
+    </div>
+
+    <div class="card">
+      <h3>👥 Joueurs en ligne <span id="playerCount">(0)</span></h3>
+      <div id="playersList">Chargement...</div>
+    </div>
+
+    <div id="hostControls" style="display: none;">
+      <button id="startBtn" class="start-btn">🚀 DÉMARRER LA PARTIE</button>
+    </div>
+    
+    <p id="status" class="status"></p>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

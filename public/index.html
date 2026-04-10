@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia EPSI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER APPLE HERO -->
+  <header>
+    <img src="logoepsi.jpg" alt="EPSI" class="logo">
+    <h1>Trivia Live</h1>
+    <p>Jeu multijoueur temps réel</p>
+  </header>
+
+  <!-- CONTAINER CENTRAL -->
+  <div class="container">
+    <!-- CARD 1 - CRÉER -->
+    <div class="card">
+      <h2>Créer Partie</h2>
+      <input id="nbQuestions" type="number" min="3" max="20" value="10" placeholder="Nombre questions">
+      <input id="hostPseudo" type="text" placeholder="Votre pseudo">
+      <button class="start-btn" onclick="createSession()">🚀 Créer</button>
+      <p id="createCode" class="info-text"></p>
+    </div>
+
+    <!-- CARD 2 - REJOINDRE -->
+    <div class="card">
+      <h2>Rejoindre Partie</h2>
+      <input id="pseudo" type="text" placeholder="Votre pseudo">
+      <input id="code" type="text" placeholder="CODE PARTIE" maxlength="6" style="text-transform: uppercase;">
+      <button onclick="joinSession()">👥 Rejoindre</button>
+      <p id="joinMessage" class="info-text"></p>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

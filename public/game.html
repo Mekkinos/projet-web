@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu - Trivia EPSI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header-game">
+      <span>👤 <span id="playerName">--</span></span>
+      <span>🏷️ <span id="sessionCode">--</span></span>
+    </div>
+
+    <div class="card question-card">
+      <h2 id="question">Attente question...</h2>
+      <div id="options" class="options-container"></div>
+      <div class="chrono">
+        ⏱️ <span id="chrono">10</span>s
+      </div>
+    </div>
+
+    <div id="ranking" class="card hidden">
+      <h3>🏆 Classement Live</h3>
+      <div id="rankingList"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
